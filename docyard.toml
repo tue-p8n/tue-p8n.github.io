@@ -1,0 +1,18 @@
+# The landing page of the P8N documentation sites, published at https://tue-p8n.github.io.
+# Build it with `docyard build`, edit it with `docyard dev`.
+# The design is a checkout of tue-p8n/brand in .brand (see the README).
+
+[site]
+title = "Projects"
+description = "Documentation of the open-source projects of P8N."
+url = "https://tue-p8n.github.io"
+repo = "https://github.com/tue-p8n/tue-p8n.github.io"
+content = "content"
+assets = "public"
+output = "dist"
+design = ".brand/DESIGN.md"
+favicon = "/favicon.svg"
+
+# The page lists links, so the site has no license page to publish.
+[legal.license]
+page = false

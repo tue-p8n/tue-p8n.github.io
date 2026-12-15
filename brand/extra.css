@@ -1,0 +1,723 @@
+/* TU/e: white paper, near-black ink, one institutional red.
+ * Headings and labels are heavy Montserrat capitals, running text is Lato,
+ * corners are square, rules are hairlines, and nothing casts a shadow.
+ * Red marks identity, links, and position. */
+
+/* ── Color tokens ───────────────────────────────────────────────────── */
+/* The ink ramp and the red ramp of the TU/e research pages. The page, text,
+ * borders, and the link red are Nuxt UI variables set in DESIGN.md (ui:);
+ * the values here are the tints the design needs beyond those, each written
+ * once as a light-dark() pair. */
+:root {
+  /* The ground of a note, and of the current row. */
+  --tue-red-wash: light-dark(#fdf9fa, #1b1314);
+  /* The ground of a card or a keyword chip. */
+  --tue-red-card: light-dark(#f8eeef, #2c1718);
+  /* A chip: a wash mixed from the hairline, the one filled box. */
+  --tue-chip: light-dark(#eceeed, #2b3231);
+  --tue-chip-hover: light-dark(#e3e6e5, #39413f);
+  /* The red at the strength of a link underline. */
+  --tue-red-line: color-mix(in srgb, var(--ui-primary) 42%, transparent);
+  /* Ink for rules, which is the text color at full strength. */
+  --tue-ink: var(--ui-text-highlighted);
+
+  /* The red band under the header, as on tue.nl: the brand red in light mode,
+   * a deeper red in dark mode so white text keeps its contrast. */
+  --tue-band: light-dark(#c52023, #b01e21);
+  --tue-band-ink: #ffffff;
+
+  --dy-link-visited: light-dark(#7d1416, #f79293);
+
+  /* Syntax colors: ink for plain code, red for keywords, and quiet
+   * neighbors for the rest. */
+  --shiki-foreground: light-dark(#181b1b, #eaeeed);
+  --shiki-token-keyword: light-dark(#a51a1d, #f07576);
+  --shiki-token-function: light-dark(#181b1b, #eaeeed);
+  --shiki-token-string: light-dark(#2f6b5f, #7fc2b1);
+  --shiki-token-string-expression: light-dark(#2f6b5f, #7fc2b1);
+  --shiki-token-constant: light-dark(#7d1416, #f79293);
+  --shiki-token-parameter: light-dark(#48504f, #a9b2b1);
+  --shiki-token-comment: light-dark(#656e6d, #8b9493);
+  --shiki-token-punctuation: light-dark(#48504f, #a9b2b1);
+  --shiki-token-link: light-dark(#c52023, #e8595b);
+  --shiki-token-tag: light-dark(#a51a1d, #f07576);
+  --shiki-token-variable: light-dark(#181b1b, #eaeeed);
+  --shiki-token-invalid: light-dark(#c52023, #e8595b);
+  --shiki-token-inserted: light-dark(#2f6b5f, #7fc2b1);
+  --shiki-token-deleted: light-dark(#c52023, #e8595b);
+  --shiki-token-changed: light-dark(#7d1416, #f79293);
+}
+
+/* ── Geometry and type ──────────────────────────────────────────────── */
+:root {
+  --dy-sidebar-width: clamp(14rem, 16vw, 19rem);
+  --dy-toc-width: clamp(12rem, 14vw, 17rem);
+  --dy-column-max: 46rem;
+  /* The page gutter: the body text, the header, and the footer start on
+   * one line. */
+  --dy-edge: 2rem;
+  --dy-header-gap: 2.5rem;
+
+  --dy-text-size: 1.0625rem;
+  --dy-leading: 1.6;
+  --dy-line-length: 36em;
+
+  /* Square corners on every component. */
+  --radius-xs: var(--ui-radius);
+  --radius-sm: var(--ui-radius);
+  --radius-md: var(--ui-radius);
+  --radius-lg: var(--ui-radius);
+  --radius-xl: var(--ui-radius);
+  --radius-2xl: var(--ui-radius);
+  --radius-3xl: var(--ui-radius);
+}
+
+/* ── Base variables ─────────────────────────────────────────────────── */
+:root {
+  --dy-rule: var(--ui-border);
+  --dy-rule-strong: var(--tue-ink);
+  --dy-selection-bg: var(--tue-red-card);
+  --dy-scrollbar-color: color-mix(in oklab, var(--ui-text) 25%, transparent)
+    transparent;
+  --dy-code-bg: var(--ui-bg-muted);
+  --dy-code-inline-bg: var(--tue-chip);
+
+  /* The P8N bar above the header: white, as the top bar of tue.nl is. */
+  --dy-network-bg: light-dark(#ffffff, #121515);
+  --dy-network-color: var(--ui-text-highlighted);
+  --dy-network-border: 1px solid light-dark(transparent, #2b3231);
+  --dy-network-height: 3.5rem;
+  --dy-network-pad: 0;
+  --dy-network-font: var(--font-display);
+  --dy-network-name-size: 1.25rem;
+  --dy-network-name-weight: 800;
+  --dy-network-link-size: 0.95rem;
+  --dy-network-link-gap: 2rem;
+  --dy-network-link-hover: var(--ui-primary);
+
+  /* The site header: the brand red, white text, as the section bar of
+   * tue.nl. */
+  --dy-topbar-bg: var(--tue-band);
+  --dy-topbar-backdrop: none;
+  --dy-topbar-border: 0;
+  --dy-topbar-shadow: none;
+
+  /* Footer: black in both modes. */
+  --dy-footer-bg: #000000;
+  --dy-footer-color: #d5dad9;
+  --dy-footer-shadow: 0 -1px 0 0 light-dark(transparent, #2b3231);
+  --dy-footer-link-color: #ffffff;
+  --dy-footer-link-hover: #ffffff;
+  --dy-footer-link-decoration-hover: underline;
+  --dy-footer-pad-block: 4rem;
+
+  /* The site name: bold white on the red header. */
+  --dy-logo-font: var(--font-display);
+  --dy-logo-size: 1.15rem;
+  --dy-logo-weight: 700;
+  --dy-logo-tracking: 0;
+  --dy-logo-color: var(--tue-band-ink);
+
+  /* Controls: bare white icons that fill with a veil on hover. */
+  --dy-control-color: var(--tue-band-ink);
+  --dy-control-bg: transparent;
+  --dy-control-border: 1px solid transparent;
+  --dy-control-hover-color: var(--tue-band-ink);
+  --dy-control-radius: 0;
+  --dy-control-height: 2.25rem;
+  --dy-control-hover-bg: rgb(255 255 255 / 0.16);
+  --dy-control-hover-border: transparent;
+  --dy-control-shadow: none;
+
+  /* Header section tabs. */
+  --dy-nav-weight: 600;
+  --dy-nav-size: 0.95rem;
+  --dy-nav-color: var(--tue-band-ink);
+  --dy-nav-hover-color: var(--tue-band-ink);
+  --dy-nav-hover-bg: rgb(255 255 255 / 0.14);
+  --dy-nav-active-color: var(--tue-band-ink);
+  --dy-nav-active-weight: 700;
+  --dy-nav-active-bg: transparent;
+  --dy-nav-active-shadow: inset 0 -3px 0 var(--tue-band-ink);
+  --dy-nav-radius: 0;
+  --dy-nav-icon-display: none;
+
+  /* Labels: small heavy capitals. */
+  --dy-label-font: var(--font-display);
+  --dy-label-case: uppercase;
+  --dy-label-size: 0.68rem;
+  --dy-label-weight: 600;
+  --dy-label-tracking: 0.07em;
+  --dy-label-color: var(--ui-text-dimmed);
+
+  /* Sidebar: a quiet rail. Rows are plain text; the current page is red
+   * with a 2px bar on the rail. */
+  --dy-sidebar-margin: 0;
+  --dy-sidebar-size: 0.95rem;
+  --dy-sidebar-pad: 0.5rem 2.25rem 0.5rem 0.75rem;
+  --dy-sidebar-color: var(--ui-text);
+  --dy-sidebar-hover-color: var(--ui-primary);
+  --dy-sidebar-hover-bg: var(--ui-bg-muted);
+  --dy-sidebar-active-color: var(--ui-primary);
+  --dy-sidebar-active-weight: 600;
+  --dy-sidebar-active-bg: var(--ui-bg-muted);
+  --dy-sidebar-bar: 3px;
+  --dy-sidebar-bar-color: var(--ui-primary);
+  --dy-sidebar-pill-inset: 0;
+  --dy-sidebar-radius: 0;
+  --dy-sidebar-icon-display: none;
+  --dy-sidebar-title-wrap: normal;
+  --dy-sidebar-section-gap: 2.25rem;
+  --dy-sidebar-label-gap: 0.5rem;
+
+  /* Outline: the same quiet rail on the other side. */
+  --dy-toc-color: var(--ui-text-muted);
+  --dy-toc-hover-color: var(--ui-primary);
+  --dy-toc-active-color: var(--ui-primary);
+  --dy-toc-current-color: var(--ui-primary);
+  --dy-toc-current-weight: 600;
+  --dy-toc-indicator-display: none;
+  --dy-toc-title-size: 0.75rem;
+
+  /* Previous and next: two cells that share an edge. */
+  --dy-surround-gap: 0px;
+  --dy-surround-radius: 0;
+  --dy-surround-bg: transparent;
+  --dy-surround-border: 1px solid var(--ui-border);
+  --dy-surround-hover-bg: var(--ui-bg-muted);
+  --dy-surround-hover-border: var(--tue-ink);
+
+  /* Links: bold red with a thin underline that thickens on hover. */
+  --dy-link-color: var(--ui-primary);
+  --dy-link-hover-color: var(--ui-primary);
+  --dy-link-weight: 700;
+  --dy-link-decoration: underline;
+  --dy-link-thickness: 1px;
+  --dy-link-offset: 0.16em;
+  --dy-link-decoration-hover: underline;
+
+  /* Headings and lists. */
+  --dy-heading-color: var(--ui-text-highlighted);
+  --dy-page-title-color: var(--ui-text-highlighted);
+  --dy-page-title-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  --dy-page-title-weight: 700;
+  --dy-page-title-tracking: -0.01em;
+  --dy-page-title-leading: 1.1;
+  --dy-h2-rule: none;
+  --dy-h2-weight: 700;
+  --dy-h2-tracking: 0.05em;
+  --dy-marker-color: var(--ui-primary);
+
+  /* The page header: the title, then the lede in the text color. No
+   * rules. */
+  --dy-header-rule: 0;
+  --dy-header-pad: 0;
+  --dy-lead-size: 1.3rem;
+  --dy-lead-color: var(--ui-text);
+  --dy-lead-measure: 32em;
+
+  /* Quotes: a hairline in ink, not a colored bar. */
+  --dy-quote-rule: 2px solid var(--tue-ink);
+  --dy-quote-bg: transparent;
+  --dy-quote-fg: var(--ui-text-muted);
+
+  /* Blocks: flat, framed by a hairline. */
+  --dy-block-radius: 0;
+  --dy-block-border: 1px solid var(--ui-border);
+  --dy-block-shadow: none;
+
+  /* Callouts: flat. */
+  --dy-callout-radius: 0;
+  --dy-callout-shadow: none;
+  --dy-callout-title-case: uppercase;
+  --dy-callout-title-size: 0.68rem;
+  --dy-callout-title-weight: 600;
+
+  /* Tables: ruled like a printed table. */
+  --dy-table-frame: none;
+  --dy-table-head-bg: transparent;
+  --dy-table-head-case: uppercase;
+  --dy-table-head-size: 0.68rem;
+  --dy-table-head-weight: 600;
+  --dy-table-head-tracking: 0.07em;
+  --dy-table-head-rule: 1px solid var(--tue-ink);
+  --dy-table-rule: 1px solid var(--ui-border);
+  --dy-table-stripe-bg: transparent;
+}
+
+/* ── Left-aligned content ───────────────────────────────────────────── */
+/* The text column and the title above it start at the sidebar's edge on
+ * every page, rather than centered between the sidebar and the rail. */
+html :is(.dy-column, .dy-page-header, .dy-notebook-flag, .dy-notebook-breadcrumbs) {
+  margin-inline: 0;
+}
+/* The paper title block, too, which the template centers. */
+html:root .dy-page-header.dh[data-align="center"] {
+  align-items: flex-start;
+  text-align: left;
+}
+html:root .dy-page-header[data-align="center"] :is(.dh-eyebrow, .dh-links),
+html:root .dy-page-header[data-align="center"] .dy-breadcrumbs,
+html:root .dy-paper .paper-authors {
+  justify-content: flex-start;
+}
+
+/* ── The P8N bar ────────────────────────────────────────────────────── */
+/* The bold name sits left and the links to the sibling sites sit right. */
+:root .dy-network .dy-network-inner {
+  justify-content: space-between;
+  padding-inline: var(--dy-edge, 1.5rem);
+}
+:root .dy-network .dy-network-links {
+  margin-inline-start: auto;
+}
+:root .dy-network .dy-network-label {
+  font-weight: 500;
+}
+:root .dy-network .dy-network-link {
+  font-family: var(--font-body);
+}
+@media (max-width: 575.98px) {
+  :root .dy-network {
+    --dy-network-link-gap: 1.25rem;
+  }
+  :root .dy-network .dy-network-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: 0.6rem;
+  }
+  :root .dy-network .dy-network-links {
+    margin-inline-start: 0;
+  }
+}
+
+/* ── Header and footer ──────────────────────────────────────────────── */
+/* The red header shows the site name without a mark; the footer keeps the
+ * mark, white on black. */
+:root header .dy-logo .dy-logo-mark {
+  display: none;
+}
+footer {
+  --dy-logo-color: #ffffff;
+  --ui-text-muted: #b9c1c0;
+  --ui-text-dimmed: #9aa3a2;
+}
+/* The headings of the footer's link columns read white on the black ground. */
+:root footer h3 {
+  color: #ffffff;
+}
+
+footer .dy-logo-mark rect {
+  fill: var(--tue-band);
+}
+footer .dy-logo-mark path {
+  stroke: #ffffff;
+}
+html footer .dy-footer-credits .dy-footer-project,
+html footer .dy-footer-credits {
+  color: #d5dad9;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────── */
+/* The title names the section the header has open. Each group opens with a
+ * semibold heading. Pages are rows with a chevron at the end, a fill on
+ * hover, and a red bar and tint on the current one. */
+html .dy-sidebar-top {
+  margin-inline: -10px 0;
+  padding-bottom: 1.5rem;
+}
+html .dy-sidebar-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+/* The filter is a field: a square outline, softer than the buttons. */
+html .dy-sidebar-filter {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.75rem 0 2.25rem;
+  border: 1px solid var(--ui-border-accented);
+  border-radius: 0;
+  background:
+    no-repeat 0.75rem 50% / 1rem
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858e8d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E"),
+    var(--ui-bg);
+  font-size: 0.9rem;
+}
+html .dy-sidebar-filter::placeholder {
+  color: var(--ui-text-dimmed);
+}
+html .dy-sidebar-filter:focus {
+  outline: none;
+  border-color: var(--ui-text-highlighted);
+}
+html .docs-sidebar-section-label {
+  display: block;
+  margin-inline: -10px 0;
+  padding: 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ui-text-highlighted);
+}
+/* Only the current page and the row under the pointer are filled; a link
+ * to a section the current page sits in is not. */
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  a[data-slot="link"]:not([aria-current="page"]):not(:hover)::before {
+  background: transparent;
+}
+/* Groups. A group's toggle keeps its chevron in the column of the links'
+ * chevrons. The rows of an open group hang on a rail that starts under the
+ * group's own text, so the bar of the current row lies on the rail, and the
+ * name of the open group is outlined in ink. */
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  [data-slot="itemWithChildren"]
+  > button {
+  padding-right: 0.55rem;
+}
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  [data-slot="content"]
+  > [data-slot="root"] {
+  margin-inline-start: 0.75rem;
+  border-inline-start-color: var(--ui-border-accented);
+}
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  [data-slot="content"]
+  [data-slot="item"],
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  [data-slot="content"]
+  [data-slot="itemWithChildren"] {
+  padding-inline-start: 0;
+}
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  [data-slot="content"]
+  :is(a[data-slot="link"], [data-slot="itemWithChildren"] > button) {
+  padding-left: 1rem;
+}
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  [data-slot="itemWithChildren"][data-state="open"]
+  > button
+  code.dy-nav-code {
+  border-color: var(--ui-text-highlighted);
+}
+/* The chevron marks a row as a link. It rests dim and darkens on hover; the
+ * current page has the bar and tint instead. */
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  a[data-slot="link"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  right: 0.75rem;
+  width: 0.9rem;
+  background: currentColor;
+  opacity: 0.35;
+  mask: center / contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  a[data-slot="link"]:hover::after {
+  opacity: 0.9;
+  transform: translateX(2px);
+}
+html
+  :is(.docs-sidebar-nav, nav[aria-label="Section navigation"])
+  a[data-slot="link"][aria-current="page"]::after {
+  display: none;
+}
+
+/* ── Headings and running text ──────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: normal;
+  text-wrap: balance;
+  color: var(--ui-text-highlighted);
+}
+.docs-prose h2[id] {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 3.5rem;
+}
+.docs-prose h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.docs-prose h4 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.docs-prose p:not([data-slot]),
+.docs-prose :where(ul, ol) > li:not([data-slot]) {
+  line-height: var(--dy-leading);
+  color: var(--ui-text);
+}
+.docs-prose p:not([data-slot]) {
+  text-wrap: pretty;
+}
+.docs-prose a:not([class]),
+.docs-prose p a,
+.docs-prose li a {
+  font-weight: 700;
+  text-decoration-color: var(--tue-red-line);
+  transition:
+    color var(--dy-duration),
+    text-decoration-color var(--dy-duration),
+    text-decoration-thickness var(--dy-duration);
+}
+.docs-prose a:not([class]):hover,
+.docs-prose p a:hover,
+.docs-prose li a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+code {
+  font-size: 0.88em;
+}
+
+/* ── Page header ────────────────────────────────────────────────────── */
+html header.dy-page-header {
+  box-shadow: none;
+}
+html .dy-page-header .dh-title {
+  font-family: var(--font-display);
+}
+html .dy-page-header .dh-description {
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ── Landing hero ───────────────────────────────────────────────────── */
+/* A full-width stage under the header, as the picture on tue.nl is: near
+ * black, lit by soft red discs of light (bokeh) that drift slowly. The
+ * stage is dark in both modes, so its text is white. */
+html {
+  overflow-x: clip;
+}
+html .dy-hero {
+  --tue-stage: #140809;
+  color: #ffffff;
+  align-content: end;
+  padding: 3rem 2rem;
+  margin-block: 1.5rem;
+}
+/* The landing hero fills the width and most of the height under the
+ * headers. A hero embedded in a page stays a stage within its column. */
+html .dy-hero:not(.docs-prose .dy-hero) {
+  min-height: min(44rem, calc(100svh - 7.5rem));
+  padding: 6rem 0 4.5rem;
+  margin-block: 0 2.5rem;
+}
+/* A minimal hero is a doorway: a shorter stage keeps the page below it in view. */
+html .dy-hero[data-variant="minimal"]:not(.docs-prose .dy-hero) {
+  min-height: 20rem;
+  padding: 4rem 0 3rem;
+}
+html .dy-hero::before,
+html .dy-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+html .dy-hero:not(.docs-prose .dy-hero)::before,
+html .dy-hero:not(.docs-prose .dy-hero)::after {
+  left: calc(50% - 50vw - 2px);
+  width: calc(100vw + 4px);
+}
+/* The ground and the large out-of-focus lights. */
+html .dy-hero::before {
+  background:
+    radial-gradient(circle 22rem at 12% 78%, rgb(197 32 35 / 0.55), transparent),
+    radial-gradient(circle 18rem at 78% 22%, rgb(197 32 35 / 0.38), transparent),
+    radial-gradient(circle 26rem at 92% 92%, rgb(120 16 20 / 0.7), transparent),
+    radial-gradient(circle 14rem at 44% 10%, rgb(255 90 90 / 0.18), transparent),
+    linear-gradient(160deg, #2a0b0d 0%, var(--tue-stage) 55%, #0b0506 100%);
+  animation: tue-drift-a 26s ease-in-out infinite alternate;
+}
+/* Smaller discs with a lit rim, nearer the lens. */
+html .dy-hero::after {
+  background:
+    radial-gradient(circle 5.5rem at 24% 38%, rgb(255 70 72 / 0.16) 0 82%, rgb(255 140 140 / 0.14) 92%, transparent 100%),
+    radial-gradient(circle 3.5rem at 61% 66%, rgb(255 70 72 / 0.18) 0 82%, rgb(255 140 140 / 0.16) 92%, transparent 100%),
+    radial-gradient(circle 7rem at 70% 14%, rgb(255 70 72 / 0.12) 0 82%, rgb(255 140 140 / 0.12) 92%, transparent 100%),
+    radial-gradient(circle 2.5rem at 40% 84%, rgb(255 70 72 / 0.2) 0 82%, rgb(255 140 140 / 0.18) 92%, transparent 100%),
+    radial-gradient(circle 4.5rem at 88% 58%, rgb(255 70 72 / 0.14) 0 82%, rgb(255 140 140 / 0.14) 92%, transparent 100%),
+    radial-gradient(circle 3rem at 8% 18%, rgb(255 70 72 / 0.14) 0 82%, rgb(255 140 140 / 0.14) 92%, transparent 100%);
+  filter: blur(3px);
+  animation: tue-drift-b 19s ease-in-out infinite alternate;
+}
+@keyframes tue-drift-a {
+  from {
+    transform: translate3d(-2.5%, 2%, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(2.5%, -2%, 0) scale(1.1);
+  }
+}
+@keyframes tue-drift-b {
+  from {
+    transform: translate3d(2%, -3%, 0);
+  }
+  to {
+    transform: translate3d(-3%, 3%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .dy-hero::before,
+  html .dy-hero::after {
+    animation: none;
+  }
+}
+html .dy-hero a.dy-hero-badge.dy-hero-badge {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #ffffff;
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+  text-underline-offset: 0.3em;
+}
+html .dy-hero .dy-hero-eyebrow,
+html .dy-hero .dy-hero-specs {
+  color: rgb(255 255 255 / 0.78);
+}
+html .dy-hero .dy-hero-title.dy-hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+}
+.docs-prose .dy-hero .dy-hero-title.dy-hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+html .dy-hero .dy-hero-lead {
+  font-size: 1.3rem;
+  color: rgb(255 255 255 / 0.88);
+}
+/* On the dark stage the secondary outline is white. */
+html .dy-hero :is(a, button)[data-slot="base"].dy-variant-outline {
+  color: #ffffff;
+  box-shadow: inset 0 0 0 3px #ffffff;
+}
+/* The stage is dark in both modes, so a ghost button reads white on it. */
+html .dy-hero :is(a, button)[data-slot="base"].dy-variant-ghost {
+  color: #ffffff;
+}
+html .dy-hero :is(a, button)[data-slot="base"].dy-variant-outline:hover {
+  background: #ffffff;
+  color: #140809;
+}
+html .dy-hero .dy-hero-terminal {
+  border-radius: 0;
+  box-shadow: none;
+  background: rgb(10 5 5 / 0.62);
+  color: #f1f3f3;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(6px);
+}
+html .dy-hero .dy-hero-terminal {
+  --dy-code-bg: transparent;
+  --shiki-background: transparent;
+}
+html .dy-hero .dy-hero-terminal pre {
+  color: #f1f3f3;
+  border: 0;
+}
+html .dy-hero .dy-hero-terminal-line[data-comment] {
+  color: rgb(255 255 255 / 0.55);
+}
+html .dy-hero .dy-hero-terminal-line:not([data-comment])::before {
+  color: #ff6b6e;
+}
+html .dy-hero .dy-hero-terminal-bar {
+  border-bottom-color: rgb(255 255 255 / 0.14);
+}
+html .dy-hero .dy-hero-terminal-bar span {
+  background: rgb(255 255 255 / 0.28);
+}
+
+/* Buttons: small tracked capitals on square tiles. The primary tile is
+ * scarlet; the secondary one is a thick black outline, as on tue.nl. */
+:root a[data-slot="base"].dy-variant-solid,
+:root button[data-slot="base"].dy-variant-solid,
+:root a[data-slot="base"].dy-variant-outline,
+:root button[data-slot="base"].dy-variant-outline {
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.4rem;
+}
+/* Scarlet with white text in both modes. */
+:root a[data-slot="base"].dy-variant-solid.dy-color-primary,
+:root button[data-slot="base"].dy-variant-solid.dy-color-primary {
+  background-color: #c52023;
+  color: #ffffff;
+}
+:root a[data-slot="base"].dy-variant-solid.dy-color-primary:hover,
+:root button[data-slot="base"].dy-variant-solid.dy-color-primary:hover {
+  background-color: #a51a1d;
+}
+:root a[data-slot="base"].dy-variant-outline,
+:root button[data-slot="base"].dy-variant-outline {
+  background: transparent;
+  color: var(--ui-text-highlighted);
+  box-shadow: inset 0 0 0 3px var(--ui-text-highlighted);
+}
+:root a[data-slot="base"].dy-variant-outline:hover,
+:root button[data-slot="base"].dy-variant-outline:hover {
+  background: var(--ui-text-highlighted);
+  color: var(--ui-bg);
+}
+
+/* ── Figures and captions ───────────────────────────────────────────── */
+figcaption {
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--ui-text-toned);
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────── */
+.docs-prose table {
+  width: 100%;
+  font-variant-numeric: tabular-nums lining-nums;
+}

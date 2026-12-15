@@ -568,7 +568,7 @@ html .dy-hero:not(.docs-prose .dy-hero) {
 /* A minimal hero is a doorway: a shorter stage keeps the page below it in view. */
 html .dy-hero[data-variant="minimal"]:not(.docs-prose .dy-hero) {
   min-height: 20rem;
-  padding: 4rem 0 3rem;
+  padding-block: 4rem 3rem;
 }
 html .dy-hero::before,
 html .dy-hero::after {

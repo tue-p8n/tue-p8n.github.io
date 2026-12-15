@@ -27,7 +27,7 @@ In a workflow, add the checkout before the build:
 - uses: actions/checkout@v7
   with:
     repository: tue-p8n/tue-p8n.github.io
-    ref: design-v1.0.0
+    ref: design-v1.1.1
     path: .brand
     sparse-checkout: brand
 ```
@@ -36,7 +36,7 @@ Add `.brand/` to the site's `.gitignore`.
 To work on a site locally, clone the same tag into `.brand`:
 
 ```sh
-git clone --branch design-v1.0.0 --depth 1 --filter=blob:none --sparse \
+git clone --branch design-v1.1.1 --depth 1 --filter=blob:none --sparse \
   https://github.com/tue-p8n/tue-p8n.github.io .brand
 git -C .brand sparse-checkout set brand
 ```

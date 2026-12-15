@@ -1,6 +1,6 @@
 # The landing page of the P8N documentation sites, published at https://tue-p8n.github.io.
 # Build it with `docyard build`, edit it with `docyard dev`.
-# The design is a checkout of tue-p8n/brand in .brand (see the README).
+# The design lives in brand/ and is shared with the other P8N documentation sites.
 
 [site]
 title = "Projects"
@@ -10,7 +10,7 @@ repo = "https://github.com/tue-p8n/tue-p8n.github.io"
 content = "content"
 assets = "public"
 output = "dist"
-design = ".brand/DESIGN.md"
+design = "brand/DESIGN.md"
 favicon = "/favicon.svg"
 
 # The page lists links, so the site has no license page to publish.

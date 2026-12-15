@@ -245,11 +245,33 @@
   --dy-table-stripe-bg: transparent;
 }
 
-/* ── Left-aligned content ───────────────────────────────────────────── */
-/* The text column and the title above it start at the sidebar's edge on
- * every page, rather than centered between the sidebar and the rail. */
-html :is(.dy-column, .dy-page-header, .dy-notebook-flag, .dy-notebook-breadcrumbs) {
-  margin-inline: 0;
+/* ── Page geometry ──────────────────────────────────────────────────── */
+/* One column geometry on every page. The text column has the same width
+ * everywhere (--dy-column-max) and sits in the middle of the page, with
+ * the navigation in the left margin and "On this page" in the right one.
+ * The two side columns are equal in width, so a page with a sidebar and a
+ * page without one put the column on the same line. Text inside the column
+ * (and the paper title block, below) is left-aligned. */
+:root {
+  --dy-toc-width: var(--dy-sidebar-width);
+}
+@media (min-width: 1024px) {
+  /* A page outside the sidebar layout (blog, papers) keeps the sidebar's
+   * place empty on the left, as it keeps the rail's on the right. */
+  html .dy-standalone:has(> .dy-article > .dy-toc) {
+    padding-inline-start: calc(var(--dy-edge) + var(--dy-sidebar-width) + 2.5rem);
+  }
+}
+/* The landing page: its running text takes the same centered column, and
+ * the hero's copy starts on that column's left edge. */
+@media (min-width: 1024px) {
+  html:root .dy-landing > * > .docs-prose.docs-prose {
+    max-width: var(--dy-column-max);
+    margin-inline: auto;
+  }
+  html:root .dy-hero:not(.docs-prose .dy-hero) {
+    padding-inline-start: max(0px, calc((100% - var(--dy-column-max)) / 2));
+  }
 }
 /* The paper title block, too, which the template centers. */
 html:root .dy-page-header.dh[data-align="center"] {
@@ -312,6 +334,10 @@ footer .dy-logo-mark rect {
 }
 footer .dy-logo-mark path {
   stroke: #ffffff;
+}
+/* No rule between the link columns and the credits. */
+html:root footer .dy-footer-top {
+  border-bottom: 0;
 }
 html footer .dy-footer-credits .dy-footer-project,
 html footer .dy-footer-credits {
@@ -522,14 +548,22 @@ html .dy-hero {
   color: #ffffff;
   align-content: end;
   padding: 3rem 2rem;
-  margin-block: 1.5rem;
+  margin-block: 2.5rem 3.5rem;
+  /* The drifting lights scale past the stage; they stop at its edge so
+   * they do not run into the text above and below. The landing hero
+   * spans the window sideways, so it is cut at the top and bottom only. */
+  overflow: clip;
+}
+html .dy-hero:not(.docs-prose .dy-hero) {
+  overflow-x: visible;
+  overflow-y: clip;
 }
 /* The landing hero fills the width and most of the height under the
  * headers. A hero embedded in a page stays a stage within its column. */
 html .dy-hero:not(.docs-prose .dy-hero) {
   min-height: min(44rem, calc(100svh - 7.5rem));
   padding: 6rem 0 4.5rem;
-  margin-block: 0 2.5rem;
+  margin-block: 0 4rem;
 }
 /* A minimal hero is a doorway: a shorter stage keeps the page below it in view. */
 html .dy-hero[data-variant="minimal"]:not(.docs-prose .dy-hero) {

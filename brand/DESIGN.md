@@ -90,19 +90,6 @@ ui:
 layout:
   navigation: header
   breadcrumbs: inline
-  network:
-    mark: "P8N"
-    label: "documentation"
-    url: "https://tue-p8n.github.io/"
-    links:
-      - label: "Deformops"
-        to: "https://tue-p8n.github.io/deformops/"
-      - label: "PTWM"
-        to: "https://tue-p8n.github.io/ptwm/"
-      - label: "Torchmatch"
-        to: "https://tue-p8n.github.io/torchmatch/"
-      - label: "Unitrack"
-        to: "https://tue-p8n.github.io/unitrack/"
   search:
     style: button
   sidebar:

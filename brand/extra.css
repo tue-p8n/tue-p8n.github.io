@@ -261,10 +261,18 @@
   html .dy-standalone:has(> .dy-article > .dy-toc) {
     padding-inline-start: calc(var(--dy-edge) + var(--dy-sidebar-width) + 2.5rem);
   }
+  /* So does a docs page in a section of one page, which has no sidebar. */
+  html .dy-shell--rail:not(.dy-shell--nav) .dy-main {
+    padding-inline-start: calc(var(--dy-sidebar-width) + 2.5rem);
+  }
 }
-/* The landing page: its running text takes the same centered column, and
- * the hero's copy starts on that column's left edge. */
+/* The landing page: its feature list and running text take the same centered
+ * column, and the hero's copy starts on that column's left edge. */
 @media (min-width: 1024px) {
+  html:root .dy-landing .specimens {
+    max-width: var(--dy-column-max);
+    margin-inline: auto;
+  }
   html:root .dy-landing > * > .docs-prose.docs-prose {
     max-width: var(--dy-column-max);
     margin-inline: auto;
@@ -608,9 +616,11 @@ html .dy-hero::after {
   filter: blur(3px);
   animation: tue-drift-b 19s ease-in-out infinite alternate;
 }
+/* The ground is opaque, so it must cover the stage at both ends: the scale
+ * adds half of itself on each side, which has to exceed the shift. */
 @keyframes tue-drift-a {
   from {
-    transform: translate3d(-2.5%, 2%, 0) scale(1.04);
+    transform: translate3d(-2.5%, 2%, 0) scale(1.06);
   }
   to {
     transform: translate3d(2.5%, -2%, 0) scale(1.1);

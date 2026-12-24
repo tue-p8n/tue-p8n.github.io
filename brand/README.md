@@ -11,35 +11,18 @@ Montserrat stands in for the typeface of the TU/e identity.
 
 ## Use
 
-The design needs Docyard 1.0.3 or later.
-It lives in the `brand` directory of this repository, tagged as `design-vX.Y.Z`.
-Check out that directory at a tag inside the site's repository
-and point `docyard.toml` at its `DESIGN.md`:
+The design needs Docyard 1.1.0 or later.
+A documentation site on `tue-p8n.github.io` takes it, the favicon, and the bar from this repository
+with one setting in its `docyard.toml`:
 
 ```toml
-[site]
-design = ".brand/brand/DESIGN.md"
+[family]
+root = "git+https://github.com/tue-p8n/tue-p8n.github.io"
 ```
 
-In a workflow, add the checkout before the build:
-
-```yaml
-- uses: actions/checkout@v7
-  with:
-    repository: tue-p8n/tue-p8n.github.io
-    ref: design-v1.1.1
-    path: .brand
-    sparse-checkout: brand
-```
-
-Add `.brand/` to the site's `.gitignore`.
-To work on a site locally, clone the same tag into `.brand`:
-
-```sh
-git clone --branch design-v1.1.1 --depth 1 --filter=blob:none --sparse \
-  https://github.com/tue-p8n/tue-p8n.github.io .brand
-git -C .brand sparse-checkout set brand
-```
+The site must be listed in `[[family.sites]]` of this repository's `docyard.toml`.
+Its `docyard.lock` pins the commit of this repository that it builds with,
+and `docyard update` moves it to the latest one.
 
 ## Develop
 

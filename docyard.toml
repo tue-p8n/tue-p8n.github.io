@@ -1,6 +1,7 @@
 # The landing page of the P8N documentation sites, published at https://tue-p8n.github.io.
 # Build it with `docyard build`, edit it with `docyard dev`.
-# The design lives in brand/ and is shared with the other P8N documentation sites.
+# The design lives in brand/. The other P8N documentation sites take it, the
+# favicon, and the bar from this file (see [family]).
 
 [site]
 title = "Projects"
@@ -12,6 +13,32 @@ assets = "public"
 output = "dist"
 design = "brand/DESIGN.md"
 favicon = "/favicon.svg"
+
+# The family: the bar above the header of every site, and the members it lists.
+[family.bar]
+mark = "P8N"
+label = "documentation"
+sites = true
+
+[[family.sites]]
+label = "Deformops"
+url = "https://tue-p8n.github.io/deformops/"
+description = "Deformable sampling operators for PyTorch: multi-scale deformable attention, deformable sampling, and deformable convolution."
+
+[[family.sites]]
+label = "PTWM"
+url = "https://tue-p8n.github.io/ptwm/"
+description = "Lossless compression for PyTorch model weights."
+
+[[family.sites]]
+label = "Torchmatch"
+url = "https://tue-p8n.github.io/torchmatch/"
+description = "Linear assignment and optimal transport solvers for PyTorch."
+
+[[family.sites]]
+label = "Unitrack"
+url = "https://tue-p8n.github.io/unitrack/"
+description = "Unified multi-object tracking."
 
 # The page lists links, so the site has no license page to publish.
 [legal.license]

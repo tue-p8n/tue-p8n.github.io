@@ -12,3 +12,6 @@ hero:
 ## Source
 
 The code of every project is in the [tue-p8n organization](https://github.com/tue-p8n) on GitHub.
+
+::google-site-verification
+::
